@@ -5,762 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - SvrintART</title>
     <style>
-        body { 
-            background-color: #0b0b0b; 
-            color: #f5f5f5; 
-            font-family: 'Garamond', Georgia, serif;
-            margin: 0; 
-            padding: 40px 20px;
-            font-size: 18px;
-        }
-        .container { 
-            max-width: 1100px; 
-            margin: 0 auto; 
-        }
-        .nav-back {
-            margin-bottom: 30px;
-        }
-        .nav-back a {
-            color: #d4af37;
-            text-decoration: none;
-            font-size: 16px;
-            letter-spacing: 1px;
-        }
-         .artwork-title {
-            color: #ffffff;
-            text-align: center;
-            font-size: 36px;
-            letter-spacing: 2px;
-            margin-bottom: 5px;
-        }
-        .artist-name {
-            color: #a0a0a0;
-            font-size: 20px;
-            margin-bottom: 30px;
-            letter-spacing: 1px;
-        }
-        
-        /* CONTENITORE IMMAGINE PRINCIPALE */
-        .main-image-container {
-            width: 100%;
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        .main-image { 
-            max-width: 100%; 
-            max-height: 600px; 
-            border: 1px solid #222;
-            transition: opacity 0.3s ease;
-            display: inline-block;
-        }
-        
-        /* BARRA DEI COMANDI SOTTO L'IMMAGINE */
-        .nav-controls {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 40px;
-            margin-bottom: 25px;
-        }
-        .nav-arrow {
-            background: #141414;
-            color: #d4af37;
-            border: 1px solid #222;
-            font-size: 18px;
-            padding: 8px 20px;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s, border-color 0.2s;
-            user-select: none;
-            border-radius: 4px;
-            font-family: 'Garamond', Georgia, serif;
-        }
-        .nav-arrow:hover {
-            background: #d4af37;
-            color: #0b0b0b;
-            border-color: #d4af37;
-        }
-
-        /* GRIGLIA MINIATURE */
-         .thumbnail-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); 
-            gap: 15px; 
-            margin-bottom: 40px; 
-            max-width: 1100px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .thumbnail-grid img { 
-            width: 100%; 
-            height: 90px; 
-            object-fit: contain; 
-            border: 1px solid #222;
-            cursor: pointer;
-            transition: border-color 0.2s, transform 0.2s, opacity 0.2s;
-            opacity: 0.5;
-        }
-        .thumbnail-grid img:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
-        }
-        .thumbnail-grid img.active {
-            border-color: #d4af37;
-            opacity: 1;
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
-        }
-
-        .details-box { 
-            background: #141414; 
-            padding: 30px; 
-            line-height: 1.6; 
-            font-size: 19px;
-        }
-        .specs { 
-            font-size: 18px;
-            color: #d4af37; 
-            margin-bottom: 25px; 
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid #222;
-            padding-bottom: 15px;
-        }
+        body { background-color: #0b0b0b; color: #f5f5f5; font-family: 'Garamond', Georgia, serif; margin: 0; padding: 40px 20px; font-size: 18px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .nav-back { margin-bottom: 30px; }
+        .nav-back a { color: #d4af37; text-decoration: none; font-size: 16px; letter-spacing: 1px; }
+        .artwork-title { color: #ffffff; text-align: center; font-size: 36px; letter-spacing: 2px; margin-bottom: 5px; }
+        .main-image-container { width: 100%; text-align: center; margin-bottom: 15px; }
+        .main-image { max-width: 100%; max-height: 600px; border: 1px solid #222; transition: opacity 0.3s ease; display: inline-block; }
+        .nav-controls { display: flex; justify-content: center; align-items: center; gap: 40px; margin-bottom: 25px; }
+        .nav-arrow { background: #141414; color: #d4af37; border: 1px solid #222; font-size: 18px; padding: 10px 22px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; user-select: none; border-radius: 4px; font-family: 'Garamond', Georgia, serif; }
+        .nav-arrow:hover { background: #d4af37; color: #0b0b0b; border-color: #d4af37; }
+        .thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 40px; max-width: 1100px; margin-left: auto; margin-right: auto; }
+        .thumbnail-grid img { width: 100%; height: 90px; object-fit: contain; border: 1px solid #222; cursor: pointer; transition: border-color 0.2s, transform 0.2s, opacity 0.2s; opacity: 0.5; }
+        .thumbnail-grid img:hover { opacity: 0.9; transform: scale(1.02); }
+        .thumbnail-grid img.active { border-color: #d4af37; opacity: 1; box-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
+        .details-box { background: #141414; padding: 30px; line-height: 1.6; font-size: 19px; }
+        .specs { font-size: 18px; color: #d4af37; margin-bottom: 25px; letter-spacing: 0.5px; border-bottom: 1px solid #222; padding-bottom: 15px; }
         .specs strong { color: #ffffff; }
-        .description-text {
-            color: #e0e0e0;
-            text-align: justify;
-        }
+        .description-text { color: #e0e0e0; text-align: justify; }
     </style>
 </head>
 <body>
-
     <div class="container">
-        <div class="nav-back">
-            <a href="index.html">← HOME</a>
-        </div>
+        <div class="nav-back"><a href="opere.html">← GALLERY</a></div>
+        <div id="lista-schede"></div>
+    </div>
 
-        <!-- OPERA 1: MANIFESTO DELL'ARTE DISTANTE -->
-        <h1 class="artwork-title" id="opera-distante">Manifesto dell'Arte Distante</h1>
-                
-        <!-- IMMAGINE PRINCIPALE -->
-        <div class="main-image-container">
-            <img id="mainArt1" class="main-image" src="quadro01-fronte.jpg" alt="Manifesto dell'Arte Distante">
-        </div>
-
-        <!-- PULSANTI DI SCORRIMENTO -->
-        <div class="nav-controls">
-            <div class="nav-arrow" onclick="prevImage1()">&#10094;</div>
-            <div class="nav-arrow" onclick="nextImage1()">&#10095;</div>
-        </div>
-        
-        <!-- MINIATURE INTERATTIVE -->
-        <div class="thumbnail-grid" id="grid1">
-            <img class="active" src="quadro01-fronte.jpg" alt="Front view" onclick="changeImage1(this)">
-            <img src="quadro01-ambiente.jpeg" alt="Setting view" onclick="changeImage1(this)">
-            <img src="quadro01-taglio1.jpg" alt="Perspective view" onclick="changeImage1(this)">
-            <img src="quadro01-taglio2.jpg" alt="Second perspective view" onclick="changeImage1(this)">
-            <img src="quadro01-dettaglio1.jpg" alt="Texture detail" onclick="changeImage1(this)">
-            <img src="quadro01-dettaglio2.jpg" alt="Signature detail" onclick="changeImage1(this)">
-        </div>
-
-        <!-- DETTAGLI E TESTO CONCETTUALE -->
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 100 x 60 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic and sand on canvas &nbsp;&nbsp; 
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> MAD-01-2026                
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                The cosmos has its laws, which science can only partially explain. Near a black hole, tidal forces caused by differences in gravity tend to stretch and tear bodies apart; time slows down, visual light trajectories are deflected, and light itself is swallowed. These mysterious and fascinating entities, born from the implosione of old stars, draw everything beyond the event horizon—a place where the unknown reigns.
-                <br><br>
-                It is my hope that the black holes of our subconscious can also swallow everything we cannot let go of, causing it to vanish beyond the event horizon of the dark side of our minds—a place we all possess, know we possess, but carefully avoid visiting.
-            </div>
-        </div>
-
-                <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 2: SGUARDO AMEBICO DEL GENITORE -->
-        <h1 class="artwork-title" id="sguardo-amebico">Sguardo amebico del genitore</h1>
-                
-        <div class="main-image-container">
-            <img id="mainArt2" class="main-image" src="quadro02-fronte.jpg" alt="Sguardo amebico del genitore">
-        </div>
-
-        <div class="nav-controls">
-            <div class="nav-arrow" onclick="prevImage2()">&#10094;</div>
-            <div class="nav-arrow" onclick="nextImage2()">&#10095;</div>
-        </div>
-        
-        <div class="thumbnail-grid" id="grid2">
-            <img class="active" src="quadro02-fronte.jpg" alt="Front view" onclick="changeImage2(this)">
-            <img src="quadro02-ambiente.jpeg" alt="Setting view" onclick="changeImage2(this)">
-            <img src="quadro02-taglio1.jpg" alt="Perspective view" onclick="changeImage2(this)">
-            <img src="quadro02-taglio2.jpg" alt="Second perspective view" onclick="changeImage2(this)">
-            <img src="quadro02-dettaglio1.jpg" alt="Texture detail 1" onclick="changeImage2(this)">
-            <img src="quadro02-dettaglio2.jpg" alt="Texture detail 2" onclick="changeImage2(this)">
-            <img src="quadro02-dettaglio3.jpg" alt="Signature detail" onclick="changeImage2(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 100 x 60 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic and sand on canvas &nbsp;&nbsp; 
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SGU-01-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                The profound parental crisis of the third millennium, both educational and identity-based, erases the defined features of the human face, replacing them with a fluid, unstable, and primitive form: an amoeba. The "amoebic gaze" mourns the emotional bewilderment and the lack of that pedagogical firmness necessary to guide new generations, exposing the dramatic consequences of this relational void. Deprived of boundaries and reference points, unused to renunciation and defeat, children develop deep existential disorders. Contemporary violence and anger do not come from nowhere; they are the painful outlet of this loneliness and disorientation.
-                <br><br>
-                Through the contrasts of matter and color, the canvas aims to be an uncomfortable mirror of our time: a visceral call to parental responsibility and presence.
-            </div>
-        </div> 
-            <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 3: MALDESTRO TENTATIVO DEL GENITORE... -->
-        <h1 class="artwork-title" id="maldestro-tentativo">Maldestro tentativo del genitore di gettare la maschera dei propri fallimenti</h1>
-                
-        <div class="main-image-container">
-            <img id="mainArt3" class="main-image" src="quadro03-a_fronte.png" alt="Maldestro tentativo del genitore di gettare la maschera dei propri fallimenti">
-        </div>
-
-        <div class="nav-controls">
-            <div class="nav-arrow" onclick="prevImage3()">&#10094;</div>
-            <div class="nav-arrow" onclick="nextImage3()">&#10095;</div>
-        </div>
-        
-        <div class="thumbnail-grid" id="grid3">
-            <img class="active" src="quadro03-a_fronte.png" alt="Front view" onclick="changeImage3(this)">
-            <img src="quadro03-ambiente.png" alt="Setting view" onclick="changeImage3(this)">
-            <img src="quadro03-taglio1.png" alt="Perspective view 1" onclick="changeImage3(this)">
-            <img src="quadro03-taglio2.png" alt="Perspective view 2" onclick="changeImage3(this)">
-            <img src="quadro03-dettaglio1.png" alt="Texture detail 1" onclick="changeImage3(this)">
-            <img src="quadro03-dettaglio2.png" alt="Texture detail 2" onclick="changeImage3(this)">
-            <img src="quadro03-dettaglio3.png" alt="Texture detail 3" onclick="changeImage3(this)">
-            <img src="quadro03-dettaglio4.png" alt="Texture detail 4" onclick="changeImage3(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 100 x 60 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic and sand on canvas &nbsp;&nbsp; 
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SGU-02-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                The canvas splits into two asymmetric hemispheres, separated by a vertical golden wound, where the act of exposing oneself fails in its very execution. On the left, the amoebic structure attempts to reassemble behind concentric forms, red membranes, and petrified gazes, as if trying to erect a final, desperate defensive barrier. There is an intrinsic clumsiness in this effort: the mask does not fall with dignity but tears apart, slipping away in heavy, pasty shreds. On the right side, the collapse becomes dynamic and grotesque. A dark, sinuous line snakes upward like a mute cry or a tentacle of guilt, while a large, wide-open orange mouth reveals a deep, almost visceral void. The parent's attempt to show their authentic self reveals itself as a clumsy movement—a parade of weaknesses without absolution, yet permanently imprinted in the material. The mask, partially removed, does not liberate the face but exposes the stratification of one's daily failures.
-            </div>
-        </div> 
-            <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 4: SVRINTART 01 - GENESIS -->
-        <h1 class="artwork-title" id="genesis">SvrintART 01 - Genesis</h1>
-                
-        <div class="main-image-container">
-            <img id="mainArt4" class="main-image" src="quadro04-a_fronte.jpg" alt="SvrintART 01 - Genesis">
-        </div>
-
-        <div class="nav-controls">
-            <div class="nav-arrow" onclick="prevImage4()">&#10094;</div>
-            <div class="nav-arrow" onclick="nextImage4()">&#10095;</div>
-        </div>
-        
-        <div class="thumbnail-grid" id="grid4">
-            <img class="active" src="quadro04-a_fronte.jpg" alt="Front view" onclick="changeImage4(this)">
-            <img src="quadro04-ambiente.jpg" alt="Setting view" onclick="changeImage4(this)">
-            <img src="quadro04-taglio1.jpg" alt="Perspective view 1" onclick="changeImage4(this)">
-            <img src="quadro04-taglio2.jpg" alt="Perspective view 2" onclick="changeImage4(this)">
-            <img src="quadro04-dettaglio1.jpg" alt="Texture detail 1" onclick="changeImage4(this)">
-            <img src="quadro04-dettaglio2.jpg" alt="Texture detail 2" onclick="changeImage4(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 50 x 50 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic, metal and magnet on canvas &nbsp;&nbsp;
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SVR-01-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                From the loud, irregular scratching of metal, the stroke is born! A “svrinnn”, a “trint”, a metallic friction, an intermittent sound accompanies the birth of form.
-                <br><br>
-                SvrintART does not use the brush as a docile extension of the will. The line is not drawn: it is provoked. The acrylic matter is arranged on the canvas as a possible choice. Iron dust, small nails, washers, and metallic fragments are brought to tension through magnetism.
-                <br><br>
-                But there is a background noise… The gesture beneath the surface, invisible, drags the iron that tears, punctures, accumulates, and scatters the color. But that noise demands attention…
-                <br><br>
-                The artwork is born from the encounter between control and disobedience, foresight and chance. Magnetism thus becomes a field of deterministic chaos, a force governed but never fully dominable, and chance is not an error but an invisible collaborator. But that hysterical, screeching racket takes over… and interferes with the docile, sinuous movements, which fruitlessly scramble up the steep climb of desired creativity.
-                <br><br>
-                SvrintART therefore celebrates the metaphor of life, where the unexpected and the constraint of the "elsewhere" become determining factors in the final outcome of the figurative work. As a result, it is no longer a simple representation, but a phenomenon… SVRINT.
-            </div>
-        </div> 
-            <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 5: PIANETI OCULARI DEL GENITORE ERRANTE... -->
-        <h1 class="artwork-title" id="pianeti-oculari">Pianeti oculari del genitore errante nella galassia della sprovvedutezza</h1>
-                
-        <div class="main-image-container">
-            <img id="mainArt5" class="main-image" src="quadro05-a_fronte.jpg" alt="Pianeti oculari del genitore errante nella galassia della sprovvedutezza">
-        </div>
-
-        <div class="nav-controls">
-            <div class="nav-arrow" onclick="prevImage5()">&#10094;</div>
-            <div class="nav-arrow" onclick="nextImage5()">&#10095;</div>
-        </div>
-        
-        <div class="thumbnail-grid" id="grid5">
-            <img class="active" src="quadro05-a_fronte.jpg" alt="Front view" onclick="changeImage5(this)">
-            <img src="quadro05-ambiente.jpg" alt="Setting view" onclick="changeImage5(this)">
-            <img src="quadro05-taglio1.jpg" alt="Perspective view 1" onclick="changeImage5(this)">
-            <img src="quadro05-taglio2.jpg" alt="Perspective view 2" onclick="changeImage5(this)">
-            <img src="quadro05-dettaglio1.jpg" alt="Texture detail 1" onclick="changeImage5(this)">
-            <img src="quadro05-dettaglio2.jpg" alt="Texture detail 2" onclick="changeImage5(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 100 x 60 cm &nbsp;&nbsp; 
-                <strong>Technique:</strong> Acrylic and sand on wood &nbsp;&nbsp;
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SGU-03-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                Ocular eyeballs float within an immanent, texturized space that fades from smoky gray to deep blue. These cores, resembling scattered and powerless planets, drift through the cosmos devoid of a true center of gravity, visually translating the bewilderment and blindness of parental wandering. 
-                <br><br>
-                Thin, luminous strands of DNA cross the composition like chains transmitting flaws and weaknesses to the offspring, who find themselves inexorably imprisoned by their hereditary destiny. This controlled drift traps each sphere within a mandatory trajectory, where the gaze, suspended in the orbit of its own helplessness, fluctuates dramatically between the instinct to watch over and the inevitable dispersion into the surrounding void.
-            </div>
-             <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 6: POLARITÀ E DISSONANZE -->
-        <h1 class="artwork-title" id="polarita-dissonanze">SvrintART 05 – Dittico: Polarità e Dissonanze</h1>
-       
-        <div class="main-image-container">
-            <img id="mainArt6" class="main-image" src="quadro06-a_fronte.jpg" alt="SvrintART 05 – Diptych: Polarities and Dissonances">
-        </div>
-
-        <div class="nav-controls">
-            <button class="nav-arrow" onclick="prevImage6()">&#10094;</button>
-            <button class="nav-arrow" onclick="nextImage6()">&#10095;</button>
-        </div>
-
-        <div class="thumbnail-grid" id="grid6">
-            <img class="active" src="quadro06-a_fronte.jpg" alt="Front view" onclick="changeImage6(this)">
-            <img src="quadro06-ambiente.jpeg" alt="Setting view" onclick="changeImage6(this)">
-            <img src="quadro06-taglio1.jpg" alt="Perspective view 1" onclick="changeImage6(this)">
-            <img src="quadro06-taglio2.jpg" alt="Perspective view 2" onclick="changeImage6(this)">
-            <img src="quadro06-dettaglio1.jpg" alt="Texture detail 1" onclick="changeImage6(this)">
-            <img src="quadro06-dettaglio2.jpg" alt="Texture detail 2" onclick="changeImage6(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 100 x 60 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic, metal and magnet on canvas &nbsp;&nbsp;
-                <strong>Year:</strong> 2026 &nbsp;&nbsp; 
-                <strong>Code:</strong> SVR-05-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                This fifth work breaks the unity of space and splits into an asymmetrical diptych, exploring the concept of structural polarities through a tight chromatic dialogue. On the left, an embryonic figure with thick purple, fuchsia, and black stratifications is confined against a desaturated green background, furrowed by a rain of vertical scratches. Within this formal cage, a first cell of yellow is generated—a dense, concentrated mass struggling to find an escape route upward. On the right, space explodes into a saturated chromatic labyrinth. That same solar energy, which was compressed on the left, regains vigor here and spreads into a powerful yellow trail illuminating the base of the canvas, only to be dragged, fragmented, and irremediably exhausted in the chaotic flow of the svrint, swallowed by white coils and purplish masses.
-                <br><br>
-                Magnetism acts as an invisible and ruthless bridge: it allows the yellow to escape from the first panel, only to lead it to consume itself in the second. The diptych thus becomes the ultimate metaphor of SvrintART: the coexistence between the claustrophobic order of will and the wonderful, jarring anarchy of chance that consumes everything.
-            </div>
-        </div>
-             <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 7: L'ORBITA DEI FLUSSI -->
-        <h1 class="artwork-title" id="orbita-flussi">SvrintART 04 – L'orbita dei flussi</h1>
-      
-        <div class="main-image-container">
-            <img id="mainArt7" class="main-image" src="quadro09-a-fronte.jpg" alt="SvrintART 04 – L'orbita dei flussi">
-        </div>
-
-        <div class="nav-controls">
-            <button class="nav-arrow" onclick="prevImage7()">&#10094;</button>
-            <button class="nav-arrow" onclick="nextImage7()">&#10095;</button>
-        </div>
-
-        <div class="thumbnail-grid" id="grid7">
-            <img class="active" src="quadro09-a-fronte.jpg" alt="Front view" onclick="changeImage7(this)">
-            <img src="quadro09-ambiente1.jpg" alt="Setting view" onclick="changeImage7(this)">
-            <img src="quadro09-taglio1.jpg" alt="Perspective view 1" onclick="changeImage7(this)">
-            <img src="quadro09-taglio2.jpg" alt="Perspective view 2" onclick="changeImage7(this)">
-            <img src="quadro09-dettaglio1.jpg" alt="Texture detail 1" onclick="changeImage7(this)">
-            <img src="quadro09-dettaglio2.jpg" alt="Texture detail 2" onclick="changeImage7(this)">
-            <img src="quadro09-dettaglio3.jpg" alt="Texture detail 3" onclick="changeImage7(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 50 x 40 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic, metal and magnet on canvas &nbsp;&nbsp;
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SVR-04-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                In this fourth chapter, magnetism abandons the destructive angularity of the previous landscape to become an orbital dance—a hypnotic, fluctuating flow. Against a turquoise, liquid background reminiscent of a purified sky, the svrint is channeled within sinuous trajectories: golden filaments and wide white ribbons winding among concentric nuclei. These golden circles, scattered across the space like planets or constantly rotating cells, undergo the attraction and perturbation of magnetic waves. Along the edges, a thick, jagged dark frame bounds the chaos, holding the composition in a material embrace. The artwork does not seek stillness, but dynamic equilibrium: here, metallic noise does not tear, but smooths and accompanies color in a perpetual wave-like motion.
-            </div>
-        </div>
-              <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 8: IL PERCORSO APPARENTE -->
-        <h1 class="artwork-title" id="percorso-apparente">SvrintART 06 – Il percorso apparente</h1>
-
-        <div class="main-image-container">
-            <img id="mainArt8" class="main-image" src="quadro08-a_fronte.jpg" alt="SvrintART 06 – Il percorso apparente">
-        </div>
-
-        <div class="nav-controls">
-            <button class="nav-arrow" onclick="prevImage8()">&#10094;</button>
-            <button class="nav-arrow" onclick="nextImage8()">&#10095;</button>
-        </div>
-
-        <div class="thumbnail-grid" id="grid8">
-            <img class="active" src="quadro08-a_fronte.jpg" alt="Front view" onclick="changeImage8(this)">
-            <img src="quadro08-ambiente1.jpeg" alt="Setting view" onclick="changeImage8(this)">
-            <img src="quadro08-taglio1.jpg" alt="Perspective view 1" onclick="changeImage8(this)">
-            <img src="quadro08-taglio2.jpg" alt="Perspective view 2" onclick="changeImage8(this)">
-            <img src="quadro08-detaglio1.jpg" alt="Texture detail 1" onclick="changeImage8(this)">
-            <img src="quadro08-detaglio2.jpg" alt="Texture detail 2" onclick="changeImage8(this)">
-            <img src="quadro08-detaglio3.jpg" alt="Texture detail 3" onclick="changeImage8(this)">
-        </div>
-
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 50 x 100 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic, metal and magnet on canvas &nbsp;&nbsp;
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SVR-06-2026
-            </div>
-            <div class="description-text">
-                The apparent path is the illusory attempt to contain and channel a flow that, by its very nature, refuses any preset embankment. Thus, the road that eventually takes shape, while retracing the line already drawn, can unveil a content diametrically opposed to the expected feeling. All under the amoebic gaze of the unprepared parent.
-            </div>
-            </div>
-       <!-- DIVISORE TRA LE OPERE -->
-        <hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">
-
-        <!-- OPERA 9: SVRINTART 02 - À REBOURS -->
-        <h1 class="artwork-title" id="svrintart-02">SvrintART 02 – À rebours</h1>
-
-        <!-- IMMAGINE PRINCIPALE -->
-        <div class="main-image-container">
-            <img id="mainArt9" class="main-image" src="quadro10-a-fronte.jpg" alt="SvrintART 02 – À rebours">
-        </div>
-
-        <!-- PULSANTI DI SCORRIMENTO -->
-        <div class="nav-controls">
-            <div class="nav-arrow" onclick="prevImage9()">&#10094;</div>
-            <div class="nav-arrow" onclick="nextImage9()">&#10095;</div>
-        </div>
-
-        <!-- MINIATURE INTERATTIVE -->
-        <div class="thumbnail-grid" id="grid9">
-            <img class="active" src="quadro10-a-fronte.jpg" alt="Front view" onclick="changeImage9(this)">
-            <img src="quadro10-ambiente.png" alt="Setting view" onclick="changeImage9(this)">
-            <img src="quadro10-taglio1.jpg" alt="Perspective view 1" onclick="changeImage9(this)">
-            <img src="quadro10-taglio2.jpg" alt="Perspective view 2" onclick="changeImage9(this)">
-            <img src="quadro10-taglio3.jpg" alt="Perspective view 3" onclick="changeImage9(this)">
-            <img src="quadro10-dettaglio1.jpg" alt="Texture detail 1" onclick="changeImage9(this)">
-            <img src="quadro10-dettaglio2.jpg" alt="Texture detail 2" onclick="changeImage9(this)">
-            <img src="quadro10-dettaglio3.jpg" alt="Texture detail 3" onclick="changeImage9(this)">
-        </div>
-
-        <!-- DETTAGLI E TESTO CONCETTUALE -->
-        <div class="details-box">
-            <div class="specs">
-                <strong>Dimensions:</strong> 50 x 40 cm &nbsp;&nbsp;
-                <strong>Technique:</strong> Acrylic on canvas &nbsp;&nbsp;
-                <strong>Year:</strong> 2026 &nbsp;&nbsp;
-                <strong>Code:</strong> SVR-02-2026
-            </div>
-            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
-            <div class="description-text">
-                Following in the wake of the first work, in this second piece of the series, form emerges from the struggle between intention, matter, and noise. The painting does not represent movement: it is its residue. A magnetic field cuts through the color, and the noise of the magnet—dragging the iron—carves into the pigment.
-                <br><br>
-                SvrintART rejects repeatable perfection, generating a painting where noise creates, magnetism alters, and chaos refines. Evoking Huysmans’ masterpiece, the philosophy of its protagonist Des Esseintes tells of a journey against the current, in a total rejection of nature in favor of purest artifice. Just as in the novel reality is distorted and artificially reconstructed through the senses and the intellect, on the canvas this process becomes pigment through the constraint of magnetism. The invisible iron does not follow the fluid, natural movement of the hand, but moves in abrupt pulls, forcing the acrylic matter.
-                <br><br>
-                The sinuous volutes and undulating flows artificially generate crimson trails, violet fumes, and tormented white flashes that echo the saturated atmospheres, artificial perfumes, and exotic colors dear to Huysmans’ decadence. Magnetism acts exactly like Des Esseintes’ mind: an underground, obsessive force that isolates the event from the outside world, forcing the color to coil into neurotic spirals. The volutes do not seek the harmony of nature, but celebrate the triumph of strident artifice, freezing on canvas the trajectory of an aesthetic rebellion that inevitably moves against the grain.
-            </div>
-        </div>
-        </div>
-    <!-- LOGICA JAVASCRIPT -->
     <script>
-        const images1 = Array.from(document.querySelectorAll('#grid1 img')).map(img => img.src);
-        let currentIndex1 = 0;
+        let elencoOpere = [];
+        const indici = {};
 
-        function updateMainImage1() {
-            const mainImg = document.getElementById('mainArt1');
-            mainImg.src = images1[currentIndex1];
-            
-            const thumbnails = document.querySelectorAll('#grid1 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex1) {
-                    img.classList.add('active');
-                } else {
-                    img.classList.remove('active');
+        fetch('opere.json')
+            .then(response => response.json())
+            .then(data => {
+                elencoOpere = data.lista;
+                const contenitore = document.getElementById('lista-schede');
+
+                elencoOpere.forEach((opera, idx) => {
+                    indici[idx] = 0;
+                    const divisore = idx > 0 ? '<hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">' : '';
+                    const miniatureHTML = opera.immagini.map((img, i) => 
+                        `<img class="${i === 0 ? 'active' : ''}" src="${img}" alt="View ${i + 1}" onclick="selezionaImg(${idx}, ${i})">`
+                    ).join('');
+
+                    contenitore.innerHTML += `
+                        ${divisore}
+                        <h1 class="artwork-title" id="${opera.id}">${opera.titolo}</h1>
+                        <div class="main-image-container">
+                            <img id="mainArt-${idx}" class="main-image" src="${opera.immagini[0]}" alt="${opera.titolo}">
+                        </div>
+                        <div class="nav-controls">
+                            <div class="nav-arrow" onclick="cambiaImg(${idx}, -1)">&#10094;</div>
+                            <div class="nav-arrow" onclick="cambiaImg(${idx}, 1)">&#10095;</div>
+                        </div>
+                        <div class="thumbnail-grid" id="grid-${idx}">${miniatureHTML}</div>
+                        <div class="details-box">
+                            <div class="specs">
+                                <strong>Dimensions:</strong> ${opera.dimensioni} &nbsp;&nbsp;
+                                <strong>Technique:</strong> ${opera.tecnica} &nbsp;&nbsp;
+                                <strong>Year:</strong> ${opera.anno} &nbsp;&nbsp;
+                                <strong>Code:</strong> ${opera.codice}
+                            </div>
+                            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
+                            <div class="description-text">${opera.concept}</div>
+                        </div>
+                    `;
+                });
+
+                if (window.location.hash) {
+                    setTimeout(() => {
+                        const target = document.querySelector(window.location.hash);
+                        if (target) target.scrollIntoView();
+                    }, 100);
                 }
             });
+
+        function selezionaImg(idxOpera, idxFoto) {
+            indici[idxOpera] = idxFoto;
+            document.getElementById(`mainArt-${idxOpera}`).src = elencoOpere[idxOpera].immagini[idxFoto];
+            const thumbs = document.querySelectorAll(`#grid-${idxOpera} img`);
+            thumbs.forEach((t, i) => t.classList.toggle('active', i === idxFoto));
         }
 
-        function changeImage1(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid1 img'));
-            currentIndex1 = thumbnails.indexOf(element);
-            updateMainImage1();
-        }
-
-        function nextImage1() {
-            currentIndex1 = (currentIndex1 + 1) % images1.length;
-            updateMainImage1();
-        }
-
-        function prevImage1() {
-            currentIndex1 = (currentIndex1 - 1 + images1.length) % images1.length;
-            updateMainImage1();
-        }
-        // --- LOGICA GALLERIA 2 ---
-        const images2 = Array.from(document.querySelectorAll('#grid2 img')).map(img => img.src);
-        let currentIndex2 = 0;
-
-        function updateMainImage2() {
-            const mainImg = document.getElementById('mainArt2');
-            mainImg.src = images2[currentIndex2];
-            const thumbnails = document.querySelectorAll('#grid2 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex2) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage2(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid2 img'));
-            currentIndex2 = thumbnails.indexOf(element);
-            updateMainImage2();
-        }
-
-        function nextImage2() {
-            currentIndex2 = (currentIndex2 + 1) % images2.length;
-            updateMainImage2();
-        }
-
-        function prevImage2() {
-            currentIndex2 = (currentIndex2 - 1 + images2.length) % images2.length;
-            updateMainImage2();
-        } 
-                // --- LOGICA GALLERIA 3 ---
-        const images3 = Array.from(document.querySelectorAll('#grid3 img')).map(img => img.src);
-        let currentIndex3 = 0;
-
-        function updateMainImage3() {
-            const mainImg = document.getElementById('mainArt3');
-            mainImg.src = images3[currentIndex3];
-            const thumbnails = document.querySelectorAll('#grid3 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex3) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage3(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid3 img'));
-            currentIndex3 = thumbnails.indexOf(element);
-            updateMainImage3();
-        }
-
-        function nextImage3() {
-            currentIndex3 = (currentIndex3 + 1) % images3.length;
-            updateMainImage3();
-        }
-
-        function prevImage3() {
-            currentIndex3 = (currentIndex3 - 1 + images3.length) % images3.length;
-            updateMainImage3();
-        } 
-                // --- LOGICA GALLERIA 4 ---
-        const images4 = Array.from(document.querySelectorAll('#grid4 img')).map(img => img.src);
-        let currentIndex4 = 0;
-
-        function updateMainImage4() {
-            const mainImg = document.getElementById('mainArt4');
-            mainImg.src = images4[currentIndex4];
-            const thumbnails = document.querySelectorAll('#grid4 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex4) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage4(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid4 img'));
-            currentIndex4 = thumbnails.indexOf(element);
-            updateMainImage4();
-        }
-
-        function nextImage4() {
-            currentIndex4 = (currentIndex4 + 1) % images4.length;
-            updateMainImage4();
-        }
-
-        function prevImage4() {
-            currentIndex4 = (currentIndex4 - 1 + images4.length) % images4.length;
-            updateMainImage4();
-        } 
-                // --- LOGICA GALLERIA 5 ---
-        const images5 = Array.from(document.querySelectorAll('#grid5 img')).map(img => img.src);
-        let currentIndex5 = 0;
-
-        function updateMainImage5() {
-            const mainImg = document.getElementById('mainArt5');
-            mainImg.src = images5[currentIndex5];
-            const thumbnails = document.querySelectorAll('#grid5 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex5) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage5(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid5 img'));
-            currentIndex5 = thumbnails.indexOf(element);
-            updateMainImage5();
-        }
-
-        function nextImage5() {
-            currentIndex5 = (currentIndex5 + 1) % images5.length;
-            updateMainImage5();
-        }
-
-        function prevImage5() {
-            currentIndex5 = (currentIndex5 - 1 + images5.length) % images5.length;
-            updateMainImage5();
-        }
-          // --- LOGICA GALLERIA 6 ---
-        const images6 = Array.from(document.querySelectorAll('#grid6 img')).map(img => img.src);
-        let currentIndex6 = 0;
-
-        function updateMainImage6() {
-            const mainImg = document.getElementById('mainArt6');
-            mainImg.src = images6[currentIndex6];
-            const thumbnails = document.querySelectorAll('#grid6 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex6) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage6(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid6 img'));
-            currentIndex6 = thumbnails.indexOf(element);
-            updateMainImage6();
-        }
-
-        function nextImage6() {
-            currentIndex6 = (currentIndex6 + 1) % images6.length;
-            updateMainImage6();
-        }
-
-        function prevImage6() {
-            currentIndex6 = (currentIndex6 - 1 + images6.length) % images6.length;
-            updateMainImage6();
-        }
-             // --- LOGICA GALLERIA 7 ---
-        const images7 = Array.from(document.querySelectorAll('#grid7 img')).map(img => img.src);
-        let currentIndex7 = 0;
-
-        function updateMainImage7() {
-            const mainImg = document.getElementById('mainArt7');
-            mainImg.src = images7[currentIndex7];
-            const thumbnails = document.querySelectorAll('#grid7 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex7) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage7(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid7 img'));
-            currentIndex7 = thumbnails.indexOf(element);
-            updateMainImage7();
-        }
-
-        function nextImage7() {
-            currentIndex7 = (currentIndex7 + 1) % images7.length;
-            updateMainImage7();
-        }
-
-        function prevImage7() {
-            currentIndex7 = (currentIndex7 - 1 + images7.length) % images7.length;
-            updateMainImage7();
-        }
-         // --- LOGICA GALLERIA 8 ---
-            const images8 = Array.from(document.querySelectorAll('#grid8 img')).map(img => img.src);
-            let currentIndex8 = 0;
-
-            function updateMainImage8() {
-                const mainImg = document.getElementById('mainArt8');
-                mainImg.src = images8[currentIndex8];
-                const thumbnails = document.querySelectorAll('#grid8 img');
-                thumbnails.forEach((img, index) => {
-                    if (index === currentIndex8) img.classList.add('active');
-                    else img.classList.remove('active');
-                });
-            }
-
-            function changeImage8(element) {
-                const thumbnails = Array.from(document.querySelectorAll('#grid8 img'));
-                currentIndex8 = thumbnails.indexOf(element);
-                updateMainImage8();
-            }
-
-            function nextImage8() {
-                currentIndex8 = (currentIndex8 + 1) % images8.length;
-                updateMainImage8();
-            }
-
-            function prevImage8() {
-                currentIndex8 = (currentIndex8 - 1 + images8.length) % images8.length;
-                updateMainImage8();
-            }
-              // --- LOGICA GALLERIA 9 ---
-        const images9 = Array.from(document.querySelectorAll('#grid9 img')).map(img => img.src);
-        let currentIndex9 = 0;
-
-        function updateMainImage9() {
-            const mainImg = document.getElementById('mainArt9');
-            mainImg.src = images9[currentIndex9];
-            const thumbnails = document.querySelectorAll('#grid9 img');
-            thumbnails.forEach((img, index) => {
-                if (index === currentIndex9) img.classList.add('active');
-                else img.classList.remove('active');
-            });
-        }
-
-        function changeImage9(element) {
-            const thumbnails = Array.from(document.querySelectorAll('#grid9 img'));
-            currentIndex9 = thumbnails.indexOf(element);
-            updateMainImage9();
-        }
-
-        function nextImage9() {
-            currentIndex9 = (currentIndex9 + 1) % images9.length;
-            updateMainImage9();
-        }
-
-        function prevImage9() {
-            currentIndex9 = (currentIndex9 - 1 + images9.length) % images9.length;
-            updateMainImage9();
+        function cambiaImg(idxOpera, step) {
+            const tot = elencoOpere[idxOpera].immagini.length;
+            const nuovoIdx = (indici[idxOpera] + step + tot) % tot;
+            selezionaImg(idxOpera, nuovoIdx);
         }
     </script>
-
-        </div>
 </body>
 </html>
