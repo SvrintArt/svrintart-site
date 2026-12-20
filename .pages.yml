@@ -47,3 +47,15 @@ content:
           - name: concept
             label: Descrizione / Concept
             type: rich-text
+
+  - name: sezioni
+    label: Video Manifesto e About
+    path: sezioni.json
+    type: file
+    fields:
+      - name: manifesto_video
+        label: Link Video YouTube per la pagina Manifesto (opzionale)
+        type: string
+      - name: about_video
+        label: Link Video YouTube per la pagina About (opzionale)
+        type: string
