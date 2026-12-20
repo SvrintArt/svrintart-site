@@ -19,6 +19,8 @@
         .thumbnail-grid img { width: 100%; height: 90px; object-fit: contain; border: 1px solid #222; cursor: pointer; transition: border-color 0.2s, transform 0.2s, opacity 0.2s; opacity: 0.5; }
         .thumbnail-grid img:hover { opacity: 0.9; transform: scale(1.02); }
         .thumbnail-grid img.active { border-color: #d4af37; opacity: 1; box-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 800px; margin: 0 auto 40px auto; border: 1px solid #222; background: #141414; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
         .details-box { background: #141414; padding: 30px; line-height: 1.6; font-size: 19px; }
         .specs { font-size: 18px; color: #d4af37; margin-bottom: 25px; letter-spacing: 0.5px; border-bottom: 1px solid #222; padding-bottom: 15px; }
         .specs strong { color: #ffffff; }
@@ -35,6 +37,12 @@
         let elencoOpere = [];
         const indici = {};
 
+        function estraiIdYouTube(url) {
+            if (!url) return null;
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : null;
+        }
+
         fetch('opere.json')
             .then(response => response.json())
             .then(data => {
@@ -48,6 +56,14 @@
                         `<img class="${i === 0 ? 'active' : ''}" src="${img}" alt="View ${i + 1}" onclick="selezionaImg(${idx}, ${i})">`
                     ).join('');
 
+                    const videoId = estraiIdYouTube(opera.video);
+                    const embedUrl = videoId ? 'https://' + 'youtube.com' + '/embed/' + videoId : '';
+                    const videoHTML = videoId ? `
+                        <div class="video-wrapper">
+                            <iframe src="${embedUrl}" allowfullscreen></iframe>
+                        </div>
+                    ` : '';
+
                     contenitore.innerHTML += `
                         ${divisore}
                         <h1 class="artwork-title" id="${opera.id}">${opera.titolo}</h1>
@@ -59,6 +75,7 @@
                             <div class="nav-arrow" onclick="cambiaImg(${idx}, 1)">&#10095;</div>
                         </div>
                         <div class="thumbnail-grid" id="grid-${idx}">${miniatureHTML}</div>
+                        ${videoHTML}
                         <div class="details-box">
                             <div class="specs">
                                 <strong>Dimensions:</strong> ${opera.dimensioni} &nbsp;&nbsp;
