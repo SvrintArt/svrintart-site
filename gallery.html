@@ -43,7 +43,7 @@
             return match ? match[1] : null;
         }
 
-        fetch('opere.json')
+        fetch('opere.json?v=' + Date.now())
             .then(response => response.json())
             .then(data => {
                 elencoOpere = data.lista;
