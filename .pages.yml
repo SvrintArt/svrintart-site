@@ -41,6 +41,9 @@ content:
             label: Tutte le foto dell'opera (inclusa la principale)
             type: image
             list: true
+          - name: video
+            label: Link Video YouTube o Shorts (opzionale)
+            type: string
           - name: concept
             label: Descrizione / Concept
             type: rich-text
