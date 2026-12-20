@@ -3,66 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galleria Opere - SvrintART</title>
+    <title>Gallery - SvrintART</title>
     <style>
         body { 
-            background-color: #F8F5EE; 
-            color: #1C1B19; 
+            background-color: #877767; 
+            color: #ECE6DD; 
             font-family: 'Garamond', Georgia, serif; 
             margin: 0; 
-            padding: 60px 20px 120px 20px; 
+            padding: 100px 20px 120px 20px; 
             font-size: 18px; 
         }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .nav-back { margin-bottom: 40px; }
-        .nav-back a { 
-            color: #9E7B2F; 
-            text-decoration: none; 
-            font-size: 16px; 
-            letter-spacing: 1px; 
-            font-weight: bold;
+        /* MENU FISSO IN ALTO CON LE 5 SEZIONI */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(115, 100, 86, 0.96);
+            border-bottom: 1px solid rgba(236, 230, 221, 0.2);
+            padding: 16px 0;
+            text-align: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
         }
+        .top-nav a {
+            color: #ECE6DD;
+            text-decoration: none;
+            margin: 0 18px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            color: #D6BA8A;
+            border-bottom: 1px solid #D6BA8A;
+            padding-bottom: 3px;
+        }
+        @media (max-width: 600px) {
+            .top-nav a { margin: 0 8px; font-size: 12px; letter-spacing: 1px; }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
         .gallery-title { 
-            color: #1C1B19; 
-            font-size: 42px; 
+            color: #D6BA8A; 
+            font-size: 40px; 
             letter-spacing: 3px; 
             text-align: center; 
             margin-bottom: 10px; 
             text-transform: uppercase; 
+            font-weight: normal;
         }
         .gallery-subtitle { 
-            color: #5E5B55; 
+            color: #ECE6DD; 
             text-align: center; 
-            letter-spacing: 2px; 
+            letter-spacing: 1.5px; 
             margin-bottom: 60px; 
+            opacity: 0.9;
         }
         
-        /* DISPOSIZIONE A COLONNE PER RISPETTARE LE PROPORZIONI REALI */
+        /* DISPOSIZIONE A COLONNE PER OPERE INTERE */
         .art-grid { 
             column-count: 3; 
             column-gap: 40px; 
             margin-bottom: 60px; 
         }
-        @media (max-width: 900px) {
-            .art-grid { column-count: 2; }
-        }
-        @media (max-width: 600px) {
-            .art-grid { column-count: 1; }
-        }
+        @media (max-width: 900px) { .art-grid { column-count: 2; } }
+        @media (max-width: 600px) { .art-grid { column-count: 1; } }
 
         .art-item { 
             break-inside: avoid; 
             margin-bottom: 45px; 
             text-decoration: none; 
-            color: #1C1B19; 
+            color: #ECE6DD; 
             display: block; 
         }
         .art-box { 
             position: relative; 
             width: 100%; 
             background-color: transparent; 
-            border: 1px solid #DFD9CE; 
-            transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease; 
+            border: 1px solid rgba(236, 230, 221, 0.25); 
+            transition: border-color 0.4s ease, box-shadow 0.4s ease; 
         }
         .art-box img { 
             width: 100%; 
@@ -71,8 +92,8 @@
             transition: transform 0.5s ease; 
         }
         .art-item:hover .art-box { 
-            border-color: #9E7B2F; 
-            box-shadow: 0 12px 28px rgba(28, 27, 25, 0.12); 
+            border-color: #D6BA8A; 
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); 
         }
         .art-item:hover .art-box img { 
             transform: scale(1.02); 
@@ -82,17 +103,24 @@
             text-align: center; 
             font-size: 17px; 
             letter-spacing: 1px; 
-            color: #1C1B19;
+            color: #D6BA8A;
             transition: color 0.3s ease; 
         }
         .art-item:hover .art-caption { 
-            color: #9E7B2F; 
+            color: #FFFFFF; 
         }
     </style>
 </head>
 <body>
+    <nav class="top-nav">
+        <a href="index.html">Home</a>
+        <a href="opere.html" class="active">Gallery</a>
+        <a href="index.html#manifesto">Manifesto</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
     <div class="container">
-        <div class="nav-back"><a href="index.html">← HOME</a></div>
         <h1 class="gallery-title">GALLERY</h1>
         <div class="gallery-subtitle">Seleziona un'opera per visionare i dettagli, il concept e le prospettive</div>
         <div class="art-grid" id="griglia-opere"></div>
