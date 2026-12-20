@@ -1,20 +1,121 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contact | SvrintART</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | SvrintART</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}body{background:#090909;color:#ececec;font-family:Georgia,"Times New Roman",serif;line-height:1.8}
-header{position:fixed;top:0;left:0;width:100%;padding:26px 50px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.35);backdrop-filter:blur(10px)}
-.logo{text-decoration:none;color:#fff;font-size:30px}.logo span{color:#d8a437}
-nav a{text-decoration:none;color:#4b4b4b;margin-left:34px;letter-spacing:1px;font-size:14px;font-weight:bold;transition:.3s}
-nav a:hover{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.45)}
-main{max-width:760px;margin:150px auto;padding:0 30px;text-align:center}
-h1{font-size:60px;margin-bottom:15px}.subtitle{color:#d8a437;font-style:italic;font-size:24px;margin-bottom:70px}
-.links a{display:block;color:#ececec;text-decoration:none;font-size:26px;padding:14px 0;transition:.3s}
-.links a:hover{color:#d8a437;transform:scale(1.03)}
-.signature{margin-top:80px}.signature strong{font-size:28px;display:block}.signature em{display:block;margin-top:8px;color:#d8a437;font-style:normal}
-.signature a{color:#ececec;text-decoration:none;transition:.3s}.signature a:hover{color:#d8a437}
-</style></head><body>
-<header><a class="logo" href="index.html">Svrint<span>ART</span></a>
-<nav><a href="index.html">HOME</a><a href="opere.html">GALLERY</a><a href="manifesto.html">MANIFESTO</a><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a></nav></header>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:#877767;
+color:#ECE6DD;
+font-family:Georgia,"Times New Roman",serif;
+line-height:1.8;
+}
+header{
+position:fixed;
+top:0;left:0;
+width:100%;
+padding:22px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(115, 100, 86, 0.95);
+border-bottom:1px solid rgba(236, 230, 221, 0.2);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+.logo{
+text-decoration:none;
+color:#ECE6DD;
+font-size:30px;
+}
+.logo span{color:#D6BA8A;}
+nav a{
+text-decoration:none;
+color:#ECE6DD;
+opacity:0.75;
+margin-left:34px;
+letter-spacing:3px;
+font-size:14px;
+font-weight:bold;
+transition:.3s;
+}
+nav a:hover, nav a.active{
+color:#D6BA8A;
+opacity:1;
+text-shadow:0 0 8px rgba(214, 186, 138, 0.4);
+}
+@media (max-width: 768px) {
+header{padding:16px 20px; flex-direction:column; gap:10px;}
+nav a{margin:0 10px; font-size:12px; letter-spacing:1.5px;}
+}
+main{
+max-width:760px;
+margin:160px auto 100px;
+padding:0 30px;
+text-align:center;
+}
+h1{
+font-size:56px;
+margin-bottom:15px;
+color:#D6BA8A;
+font-weight:normal;
+}
+@media (max-width: 600px) { h1{font-size:38px;} }
+.subtitle{
+color:#D6BA8A;
+font-style:italic;
+font-size:24px;
+margin-bottom:60px;
+}
+.links a{
+display:block;
+color:#ECE6DD;
+text-decoration:none;
+font-size:26px;
+padding:14px 0;
+transition:.3s;
+}
+.links a:hover{
+color:#D6BA8A;
+transform:scale(1.03);
+}
+.signature{
+margin-top:80px;
+}
+.signature strong{
+font-size:28px;
+display:block;
+color:#ECE6DD;
+}
+.signature em{
+display:block;
+margin-top:8px;
+color:#D6BA8A;
+font-style:normal;
+}
+.signature a{
+color:#ECE6DD;
+text-decoration:none;
+transition:.3s;
+}
+.signature a:hover{
+color:#D6BA8A;
+}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">Svrint<span>ART</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="opere.html">GALLERY</a>
+<a href="manifesto.html">MANIFESTO</a>
+<a href="about.html">ABOUT</a>
+<a href="contact.html" class="active">CONTACT</a>
+</nav>
+</header>
 <main>
 <h1>Let's Connect</h1>
 <div class="subtitle">Every meaningful encounter begins with a conversation.</div>
@@ -32,4 +133,5 @@ h1{font-size:60px;margin-bottom:15px}.subtitle{color:#d8a437;font-style:italic;f
 <em><a href="tel:+393392178303">+39 339 217 8303</a></em>
 </div>
 </main>
-</body></html>
+</body>
+</html>
