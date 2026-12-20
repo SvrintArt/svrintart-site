@@ -5,31 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery - SvrintART</title>
     <style>
-        body { background-color: #0b0b0b; color: #f5f5f5; font-family: 'Garamond', Georgia, serif; margin: 0; padding: 40px 20px; font-size: 18px; }
+        body { 
+            background-color: #877767; 
+            color: #ECE6DD; 
+            font-family: 'Garamond', Georgia, serif; 
+            margin: 0; 
+            padding: 100px 20px 60px 20px; 
+            font-size: 18px; 
+        }
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(115, 100, 86, 0.96);
+            border-bottom: 1px solid rgba(236, 230, 221, 0.2);
+            padding: 16px 0;
+            text-align: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+        .top-nav a {
+            color: #ECE6DD;
+            text-decoration: none;
+            margin: 0 18px;
+            font-size: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .top-nav a:hover, .top-nav a.active {
+            color: #D6BA8A;
+            border-bottom: 1px solid #D6BA8A;
+            padding-bottom: 3px;
+        }
+        @media (max-width: 600px) {
+            .top-nav a { margin: 0 8px; font-size: 12px; letter-spacing: 1px; }
+        }
+
         .container { max-width: 1100px; margin: 0 auto; }
-        .nav-back { margin-bottom: 30px; }
-        .nav-back a { color: #d4af37; text-decoration: none; font-size: 16px; letter-spacing: 1px; }
-        .artwork-title { color: #ffffff; text-align: center; font-size: 36px; letter-spacing: 2px; margin-bottom: 5px; }
+        .artwork-title { color: #D6BA8A; text-align: center; font-size: 36px; letter-spacing: 2px; margin-bottom: 15px; font-weight: normal; }
         .main-image-container { width: 100%; text-align: center; margin-bottom: 15px; }
-        .main-image { max-width: 100%; max-height: 600px; border: 1px solid #222; transition: opacity 0.3s ease; display: inline-block; }
+        .main-image { max-width: 100%; max-height: 600px; border: 1px solid rgba(236, 230, 221, 0.3); transition: opacity 0.3s ease; display: inline-block; }
         .nav-controls { display: flex; justify-content: center; align-items: center; gap: 40px; margin-bottom: 25px; }
-        .nav-arrow { background: #141414; color: #d4af37; border: 1px solid #222; font-size: 18px; padding: 10px 22px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; user-select: none; border-radius: 4px; font-family: 'Garamond', Georgia, serif; }
-        .nav-arrow:hover { background: #d4af37; color: #0b0b0b; border-color: #d4af37; }
+        .nav-arrow { background: #736456; color: #D6BA8A; border: 1px solid rgba(236, 230, 221, 0.25); font-size: 18px; padding: 10px 22px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; user-select: none; border-radius: 4px; font-family: 'Garamond', Georgia, serif; }
+        .nav-arrow:hover { background: #D6BA8A; color: #4A3F35; border-color: #D6BA8A; }
         .thumbnail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin-bottom: 40px; max-width: 1100px; margin-left: auto; margin-right: auto; }
-        .thumbnail-grid img { width: 100%; height: 90px; object-fit: contain; border: 1px solid #222; cursor: pointer; transition: border-color 0.2s, transform 0.2s, opacity 0.2s; opacity: 0.5; }
-        .thumbnail-grid img:hover { opacity: 0.9; transform: scale(1.02); }
-        .thumbnail-grid img.active { border-color: #d4af37; opacity: 1; box-shadow: 0 0 8px rgba(212, 175, 55, 0.3); }
-        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 800px; margin: 0 auto 40px auto; border: 1px solid #222; background: #141414; }
+        .thumbnail-grid img { width: 100%; height: 90px; object-fit: contain; border: 1px solid rgba(236, 230, 221, 0.25); cursor: pointer; transition: border-color 0.2s, transform 0.2s, opacity 0.2s; opacity: 0.65; }
+        .thumbnail-grid img:hover { opacity: 0.95; transform: scale(1.02); }
+        .thumbnail-grid img.active { border-color: #D6BA8A; opacity: 1; box-shadow: 0 0 10px rgba(214, 186, 138, 0.4); }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 800px; margin: 0 auto 40px auto; border: 1px solid rgba(236, 230, 221, 0.25); background: #736456; }
         .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
-        .details-box { background: #141414; padding: 30px; line-height: 1.6; font-size: 19px; }
-        .specs { font-size: 18px; color: #d4af37; margin-bottom: 25px; letter-spacing: 0.5px; border-bottom: 1px solid #222; padding-bottom: 15px; }
-        .specs strong { color: #ffffff; }
-        .description-text { color: #e0e0e0; text-align: justify; }
+        .details-box { background: #766758; padding: 30px; line-height: 1.65; font-size: 19px; border: 1px solid rgba(236, 230, 221, 0.15); }
+        .specs { font-size: 18px; color: #D6BA8A; margin-bottom: 25px; letter-spacing: 0.5px; border-bottom: 1px solid rgba(236, 230, 221, 0.2); padding-bottom: 15px; }
+        .specs strong { color: #FFFFFF; }
+        .description-text { color: #ECE6DD; text-align: justify; }
     </style>
 </head>
 <body>
+    <nav class="top-nav">
+        <a href="index.html">Home</a>
+        <a href="opere.html" class="active">Gallery</a>
+        <a href="index.html#manifesto">Manifesto</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
     <div class="container">
-        <div class="nav-back"><a href="opere.html">← GALLERY</a></div>
         <div id="lista-schede"></div>
     </div>
 
@@ -51,13 +93,13 @@
 
                 elencoOpere.forEach((opera, idx) => {
                     indici[idx] = 0;
-                    const divisore = idx > 0 ? '<hr style="border: 0; border-top: 1px solid #222; margin: 80px 0;">' : '';
+                    const divisore = idx > 0 ? '<hr style="border: 0; border-top: 1px solid rgba(236, 230, 221, 0.25); margin: 80px 0;">' : '';
                     const miniatureHTML = opera.immagini.map((img, i) => 
                         `<img class="${i === 0 ? 'active' : ''}" src="${img}" alt="View ${i + 1}" onclick="selezionaImg(${idx}, ${i})">`
                     ).join('');
 
                     const videoId = estraiIdYouTube(opera.video);
-                    const embedUrl = videoId ? 'https://' + 'www.youtube.com' + '/embed/' + videoId : '';
+                    const embedUrl = videoId ? 'https://' + 'youtube.com' + '/embed/' + videoId : '';
                     const videoHTML = videoId ? `
                         <div class="video-wrapper">
                             <iframe src="${embedUrl}" allowfullscreen></iframe>
@@ -83,7 +125,7 @@
                                 <strong>Year:</strong> ${opera.anno} &nbsp;&nbsp;
                                 <strong>Code:</strong> ${opera.codice}
                             </div>
-                            <p style="margin-top: 0; font-weight: bold; color: #ffffff; letter-spacing: 1px;">CONCEPT:</p>
+                            <p style="margin-top: 0; font-weight: bold; color: #D6BA8A; letter-spacing: 1px;">CONCEPT:</p>
                             <div class="description-text">${opera.concept}</div>
                         </div>
                     `;
