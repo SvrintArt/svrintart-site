@@ -1,0 +1,24 @@
+{
+  "lista": [
+    {
+      "id": "svrintart-02",
+      "titolo": "SvrintART 02 – À rebours",
+      "dimensioni": "50 x 40 cm",
+      "tecnica": "Acrylic on canvas",
+      "anno": "2026",
+      "codice": "SVR-02-2026",
+      "copertina": "quadro10-a-fronte.jpg",
+      "immagini": [
+        "quadro10-a-fronte.jpg",
+        "quadro10-ambiente.png",
+        "quadro10-taglio1.jpg",
+        "quadro10-taglio2.jpg",
+        "quadro10-taglio3.jpg",
+        "quadro10-dettaglio1.jpg",
+        "quadro10-dettaglio2.jpg",
+        "quadro10-dettaglio3.jpg"
+      ],
+      "concept": "<p>Following in the wake of the first work, in this second piece of the series, form emerges from the struggle between intention, matter, and noise. The painting does not represent movement: it is its residue. A magnetic field cuts through the color, and the noise of the magnet—dragging the iron—carves into the pigment.</p><p>SvrintART rejects repeatable perfection, generating a painting where noise creates, magnetism alters, and chaos refines. Evoking Huysmans’ masterpiece, the philosophy of its protagonist Des Esseintes tells of a journey against the current, in a total rejection of nature in favor of purest artifice. Just as in the novel reality is distorted and artificially reconstructed through the senses and the intellect, on the canvas this process becomes pigment through the constraint of magnetism. The invisible iron does not follow the fluid, natural movement of the hand, but moves in abrupt pulls, forcing the acrylic matter.</p><p>The sinuous volutes and undulating flows artificially generate crimson trails, violet fumes, and tormented white flashes that echo the saturated atmospheres, artificial perfumes, and exotic colors dear to Huysmans’ decadence. Magnetism acts exactly like Des Esseintes’ mind: an underground, obsessive force that isolates the event from the outside world, forcing the color to coil into neurotic spirals. The volutes do not seek the harmony of nature, but celebrate the triumph of strident artifice, freezing on canvas the trajectory of an aesthetic rebellion that inevitably moves against the grain.</p>"
+    }
+  ]
+}
