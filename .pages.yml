@@ -1,0 +1,46 @@
+media:
+  input: ""
+  output: ""
+
+content:
+  - name: opere
+    label: Opere SvrintART
+    path: opere.json
+    type: file
+    fields:
+      - name: lista
+        label: Elenco delle Opere
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Codice univoco link (es. svrintart-03)
+            type: string
+            required: true
+          - name: titolo
+            label: Titolo Opera
+            type: string
+            required: true
+          - name: dimensioni
+            label: Dimensioni (es. 50 x 40 cm)
+            type: string
+          - name: tecnica
+            label: Tecnica (es. Acrylic on canvas)
+            type: string
+          - name: anno
+            label: Anno
+            type: string
+          - name: codice
+            label: Codice Catalogo (es. SVR-03-2026)
+            type: string
+          - name: copertina
+            label: Foto Principale (Copertina)
+            type: image
+            required: true
+          - name: immagini
+            label: Tutte le foto dell'opera (inclusa la principale)
+            type: image
+            list: true
+          - name: concept
+            label: Descrizione / Concept
+            type: rich-text
