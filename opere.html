@@ -10,10 +10,9 @@
             color: #ECE6DD; 
             font-family: 'Garamond', Georgia, serif; 
             margin: 0; 
-            padding: 100px 20px 120px 20px; 
+            padding: 110px 20px 120px 20px; 
             font-size: 18px; 
         }
-        /* MENU FISSO IN ALTO CON LE 5 SEZIONI */
         .top-nav {
             position: fixed;
             top: 0;
@@ -45,24 +44,6 @@
         }
 
         .container { max-width: 1200px; margin: 0 auto; }
-        .gallery-title { 
-            color: #D6BA8A; 
-            font-size: 40px; 
-            letter-spacing: 3px; 
-            text-align: center; 
-            margin-bottom: 10px; 
-            text-transform: uppercase; 
-            font-weight: normal;
-        }
-        .gallery-subtitle { 
-            color: #ECE6DD; 
-            text-align: center; 
-            letter-spacing: 1.5px; 
-            margin-bottom: 60px; 
-            opacity: 0.9;
-        }
-        
-        /* DISPOSIZIONE A COLONNE PER OPERE INTERE */
         .art-grid { 
             column-count: 3; 
             column-gap: 40px; 
@@ -115,14 +96,12 @@
     <nav class="top-nav">
         <a href="index.html">Home</a>
         <a href="opere.html" class="active">Gallery</a>
-        <a href="index.html#manifesto">Manifesto</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="manifesto.html">Manifesto</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
     </nav>
 
     <div class="container">
-        <h1 class="gallery-title">GALLERY</h1>
-        <div class="gallery-subtitle">Seleziona un'opera per visionare i dettagli, il concept e le prospettive</div>
         <div class="art-grid" id="griglia-opere"></div>
     </div>
 
