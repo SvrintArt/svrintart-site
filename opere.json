@@ -199,7 +199,7 @@
       "id": "Ombre-Bianche",
       "titolo": "Ombre Bianche",
       "dimensioni": "80 x 65 cm",
-      "tecnica": "Acrylic on incised and thermoformed 30 mm XPS",
+      "tecnica": "Acrylic on incised and thermoformed 3 mm XPS",
       "anno": "2026",
       "codice": "OMB-01-2026",
       "copertina": "quadro11-a_fronte.jpg",
@@ -213,6 +213,24 @@
         "quadro11-Taglio3.jpg"
       ],
       "concept": "Like in a grotesque cabaret performance, the blameless ignorance of the parent in fulfilling their role as an educator is staged upon the polyurethane.  \nIn the upper left, the blue sphere (shadowed by its candid double) remains relegated outside the circuit of wisdom that ought to welcome it and guide it to its destination; yet there are no openings through which to enter. Excluded from that closed path, the sphere hangs precariously over the limbo of the \"yellow cosmos of incompetence,\" dotted with numerous chasms ready to swallow it."
+    },
+    {
+      "id": "Siddhartha ",
+      "titolo": "Siddhartha ",
+      "dimensioni": "80 x 60 (60 x 80)",
+      "tecnica": "Acrylic on incised and thermoformed 30 mm XPS",
+      "anno": "2026",
+      "codice": "SDR-01-2026",
+      "copertina": "quadro12-ambiente.jpeg",
+      "immagini": [
+        "quadro12-dettaglio1.jpg",
+        "quadro12-dettaglio2.jpg",
+        "quadro12-dettaglio3.jpg",
+        "quadro12-dettaglio4.jpg",
+        "quadro12-Taglio1.jpg",
+        "quadro12-Taglio3.jpg"
+      ],
+      "concept": "There is a compelling detachment between learned knowledge and lived truth. The green, living, sinuous, and alien river of life’s silent teaching does not merge with the geometric fabric of the academic world of human knowledge. Its shadow translates its rising toward the sky. It is in this act—through the authentic listening to one's own flow and the overcoming of preordained doctrines—that the search for inner balance finds fulfillment."
     }
   ]
 }
