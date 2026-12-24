@@ -218,7 +218,7 @@
       "id": "Siddhartha ",
       "titolo": "Siddhartha ",
       "dimensioni": "80 x 60 (60 x 80)",
-      "tecnica": "Acrylic on incised and thermoformed 30 mm XPS",
+      "tecnica": "Acrylic on incised and thermoformed 3 mm XPS",
       "anno": "2026",
       "codice": "SDR-01-2026",
       "copertina": "quadro12-ambiente.jpeg",
@@ -231,6 +231,24 @@
         "quadro12-Taglio3.jpg"
       ],
       "concept": "There is a compelling detachment between learned knowledge and lived truth. The green, living, sinuous, and alien river of life’s silent teaching does not merge with the geometric fabric of the academic world of human knowledge. Its shadow translates its rising toward the sky. It is in this act—through the authentic listening to one's own flow and the overcoming of preordained doctrines—that the search for inner balance finds fulfillment."
+    },
+    {
+      "id": " Panta-Rei",
+      "titolo": " Panta Rei",
+      "dimensioni": "60 x 62 cm",
+      "tecnica": "Acrylic on incised and thermoformed 30 mm XPS",
+      "anno": "2026",
+      "codice": "PTR-01-2026",
+      "copertina": "quadro13-ambiente.jpeg",
+      "immagini": [
+        "quadro13-a_fronte.jpg",
+        "quadro13-dettaglio1.jpg",
+        "quadro13-dettaglio2.jpg",
+        "quadro13-dettaglio5.jpg",
+        "quadro13-Taglio1.jpg",
+        "quadro13-Taglio2.jpg"
+      ],
+      "concept": "The azure, living, and pulsing flow of the fleeting moment cuts through the rigid fabric of reality. With its own momentum, it shatters the geometric and ancestral stillness of ordinary human reason. Where the structure appears immutable, the current still carves its own path and always pushes beyond, reminding us that nothing ever remains the same."
     }
   ]
 }
