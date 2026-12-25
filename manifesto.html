@@ -182,7 +182,7 @@ fetch('sezioni.json?v=' + Date.now())
         lista.forEach(url => {
             const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
             if (match) {
-                const embedUrl = 'https://' + 'youtube.com' + '/embed/' + match[1];
+                const embedUrl = 'https://' + 'www.' + 'youtube.com' + '/embed/' + match[1];
                 contenitore.innerHTML += `
                     <div class="video-wrapper">
                         <iframe src="${embedUrl}" allowfullscreen></iframe>
