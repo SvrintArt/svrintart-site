@@ -177,19 +177,19 @@ I will break through the walls of your doorless room; your fate is my own.”
 fetch('sezioni.json?v=' + Date.now())
     .then(r => r.json())
     .then(data => {
-        if (data.manifesto_video) {
-            const match = data.manifesto_video.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const contenitore = document.getElementById('manifesto-video');
+        const lista = Array.isArray(data.manifesto_video) ? data.manifesto_video : (data.manifesto_video ? [data.manifesto_video] : []);
+        lista.forEach(url => {
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
             if (match) {
                 const embedUrl = 'https://' + 'youtube.com' + '/embed/' + match[1];
-                document.getElementById('manifesto-video').innerHTML = `
+                contenitore.innerHTML += `
                     <div class="video-wrapper">
                         <iframe src="${embedUrl}" allowfullscreen></iframe>
                     </div>
                 `;
             }
-        }
+        });
     })
     .catch(() => {});
 </script>
-</body>
-</html>
