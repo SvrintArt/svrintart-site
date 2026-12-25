@@ -177,19 +177,19 @@ margin-top: 50px;
 fetch('sezioni.json?v=' + Date.now())
     .then(r => r.json())
     .then(data => {
-        if (data.about_video) {
-            const match = data.about_video.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const contenitore = document.getElementById('about-video');
+        const lista = Array.isArray(data.about_video) ? data.about_video : (data.about_video ? [data.about_video] : []);
+        lista.forEach(url => {
+            const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
             if (match) {
                 const embedUrl = 'https://' + 'youtube.com' + '/embed/' + match[1];
-                document.getElementById('about-video').innerHTML = `
+                contenitore.innerHTML += `
                     <div class="video-wrapper">
                         <iframe src="${embedUrl}" allowfullscreen></iframe>
                     </div>
                 `;
             }
-        }
+        });
     })
     .catch(() => {});
 </script>
-</body>
-</html>
