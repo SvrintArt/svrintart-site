@@ -54,8 +54,10 @@ content:
     type: file
     fields:
       - name: manifesto_video
-        label: Link Video YouTube per la pagina Manifesto (opzionale)
+        label: Video per la pagina Manifesto (puoi aggiungerne più di uno)
         type: string
+        list: true
       - name: about_video
-        label: Link Video YouTube per la pagina About (opzionale)
+        label: Video per la pagina About (puoi aggiungerne più di uno)
         type: string
+        list: true
